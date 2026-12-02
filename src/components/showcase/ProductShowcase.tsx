@@ -48,7 +48,7 @@ function StatusPill({ status, accent, href }: { status: ShowcaseProduct['status'
       {href && <ArrowUpRight className="w-3 h-3" />}
     </>
   );
-  // A store, TestFlight or the live site: the pill itself is the way in.
+  // A store or the live site: the pill itself is the way in.
   return href ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={`${className} transition-colors hover:brightness-125`} style={style}>{inner}</a>
   ) : (
@@ -550,6 +550,17 @@ export default function ProductShowcase() {
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </TransitionLink>
                   <StatusPill status={product.status} accent={product.accent} href={product.statusHref} />
+                  {product.links?.map((l) => (
+                    <a
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-[0.2em] text-white/55 hover:text-white transition-colors"
+                    >
+                      {l.label} <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  ))}
                 </div>
               ]}
             </div>

@@ -30,7 +30,7 @@ export default function Closing() {
               I’m Gaurav. <br /><span className="italic text-white/55">I ship whole products.</span>
             </h2>
             <p className="mt-8 text-white/55 text-base md:text-lg leading-relaxed max-w-md">
-              A CSE graduate specialising in AI/ML, a core engineer of CRAVE (every AI agent flow, the backend and the mobile app), the founder of Postcard, and the only developer behind Ariane Studio. I own the whole thing: the first conversation with the client, the interface, the 3D, the backend and the release.
+              A CSE graduate specialising in AI/ML and a Software Solutions Engineer at Webshark, Bengaluru: a core engineer of CRAVE (every AI agent flow, the backend and the mobile app) and the only developer behind Ariane Studio and Tender9. On my own, I’m the founder of Rinse and Postcard. I own the whole thing: the first conversation with the client, the interface, the 3D, the backend and the release.
             </p>
           </div>
           <ol className="grid sm:grid-cols-2 gap-px bg-white/[0.06] rounded-3xl overflow-hidden border border-white/[0.06] self-start">
@@ -80,7 +80,7 @@ export default function Closing() {
 
           <div className="absolute bottom-6 inset-x-6 sm:inset-x-10 flex justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-black/40">
             <span>Gaurav Vedi®</span>
-            <span>Mobile app developer · Software solutions engineer · {new Date().getFullYear()}</span>
+            <span>Software solutions engineer · {new Date().getFullYear()}</span>
           </div>
         </motion.div>
       </section>

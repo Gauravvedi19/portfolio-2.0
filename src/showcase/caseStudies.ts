@@ -60,7 +60,8 @@ export interface CaseStudy {
   closing: string;
 }
 
-const TESTFLIGHT = 'https://testflight.apple.com/join/JGRKuyUa';
+import { STORE } from './products';
+
 const WHITEPAPER = '/whitepapers/webshark-decision-intelligence-whitepaper-2026.pdf';
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -75,9 +76,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: 'Role', value: 'Solo developer, for a client' },
       { label: 'Timeline', value: 'Under 2 months' },
       { label: 'Platform', value: 'iOS & Android · Expo' },
-      { label: 'Status', value: 'iOS beta on TestFlight' }
+      { label: 'Status', value: 'Live on the App Store and Google Play' }
     ],
-    links: [{ label: 'Try the iOS beta on TestFlight', href: TESTFLIGHT }],
+    links: [
+      { label: 'App Store', href: STORE.arianeIos },
+      { label: 'Google Play', href: STORE.arianeAndroid }
+    ],
     heroScreen: { scene: 'ariane-welcome', image: '/Mockups/ariane-welcome.webp' },
     flows: [
       {
@@ -180,7 +184,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         { title: 'A frame pump synced to the screen', text: 'I replaced the 3D render loop with one driven by the display itself. It draws only when something changes and never sends frames faster than the GPU can show them.' },
         { title: 'Heavy work waits for the motion', text: 'Big updates land after a transition finishes, pages are built before they’re needed, and 3D models load through native file reads instead of JavaScript.' }
       ],
-      result: 'A full 3D restaurant that runs smoothly on a mid-range phone — inside Expo Go, with no custom native code.'
+      result: 'A full 3D restaurant that runs smoothly on a mid-range phone, built in Expo React Native.'
     },
     engineering: {
       title: 'What made it work',
@@ -214,15 +218,15 @@ export const CASE_STUDIES: CaseStudy[] = [
         },
         {
           title: 'Fast feedback from the client',
-          plain: 'The client tested every new build on their own phone in seconds.',
-          how: 'Everything except AR runs inside Expo Go with no custom native code. AR loads only in the full build.'
+          plain: 'The client saw every phase of the build live, on their own phone.',
+          how: 'I ran regular meetings with the client and demoed live builds at every phase over Expo tunnels, so feedback came on the real app, not on mock-ups.'
         }
       ]
     },
     gallery: {
       eyebrow: 'On the App Store',
       title: 'The store screenshots',
-      sub: 'Eight screens from the App Store listing, from the first welcome to the enquiry. The iOS beta is open on TestFlight.',
+      sub: 'Eight screens from the App Store listing, from the first welcome to the enquiry. Live on the App Store and Google Play.',
       images: [
         { src: '/Mockups/store/ariane-01.webp', alt: 'Your table, before it’s laid: the welcome screen' },
         { src: '/Mockups/store/ariane-02.webp', alt: 'Start with your concept: room, table shape and seats' },
@@ -242,16 +246,21 @@ export const CASE_STUDIES: CaseStudy[] = [
     eyebrow: 'Webshark · AI sales automation · Core engineer',
     pitch: 'An AI sales employee that answers every lead in seconds — on WhatsApp, on the phone and on the website.',
     intro:
-      'CRAVE is an AI sales employee for businesses. Its AI agents answer every new lead in seconds on phone calls, WhatsApp and website chat, learn the business from its own website and documents, qualify and rate each lead, book meetings and follow up. Around them: a built-in CRM (leads, pipeline, meetings, tasks), lead-flow automations, custom lead forms, and an AI e-commerce agent for Shopify stores that tracks orders and recovers abandoned carts. I was a core engineer: I built every AI agent flow, the NestJS backend behind them, and the mobile app end to end.',
-    hook: 'A missed business call becomes a qualified lead: the app detects the caller, CRAVE calls them back through a Sarvam voice AI agent, and OpenAI reads the conversation, researches their company on the web, rates the lead and books the meeting with the owner.',
+      'CRAVE is an AI sales employee for businesses. Its AI agents on phone, WhatsApp and web chat qualify leads, book meetings and sell. They learn the business from its own website and documents, rate each lead and follow up. Around them: a built-in CRM (leads, pipeline, meetings, tasks), lead-flow automations, custom lead forms, and AI Commerce for Shopify and WooCommerce, where the voice agent browses live stock, recommends products, sends links and images on WhatsApp, tracks Shiprocket orders and calls shoppers to recover abandoned carts. I was a core engineer: I built every AI agent flow, the NestJS backend behind them, and the mobile app end to end.',
+    hook: 'The mobile app is adopted company-wide at Webshark, with 400+ calls sorted: a native Kotlin caller-ID pop-up hands an incoming call to the AI agent, which takes the requirement and sorts the caller into lead, spam or job seeker. Qualified leads get a meeting booked with a person.',
     facts: [
       { label: 'Role', value: 'Core engineer · AI agents, backend & mobile' },
-      { label: 'Status', value: 'Live at crave.webshark.tech' },
+      { label: 'Status', value: 'Live · App Store, Google Play & web' },
+      { label: 'Adoption', value: 'Company-wide at Webshark · 400+ calls sorted' },
       { label: 'Stack', value: 'Next.js · NestJS · PostgreSQL · Expo · Kotlin' },
       { label: 'AI agents', value: 'Call agent, chatbot & WhatsApp: built by me' }
     ],
-    links: [{ label: 'Visit crave.webshark.tech', href: 'https://crave.webshark.tech/' }],
-    heroScreen: { image: '/Mockups/crave-caller-id.webp', barCleaned: true },
+    links: [
+      { label: 'Visit crave.webshark.tech', href: STORE.craveWeb },
+      { label: 'App Store', href: STORE.craveIos },
+      { label: 'Google Play', href: STORE.craveAndroid }
+    ],
+    heroScreen: { image: '/Mockups/crave-welcome.webp', barCleaned: true },
     flows: [
       {
         tag: 'Native Android',
@@ -260,53 +269,53 @@ export const CASE_STUDIES: CaseStudy[] = [
         desc: 'The app detects every call to the business number and shows a CRAVE card over the phone’s own call screen, with the caller’s name, company and lead rating. “Transfer to AI agent” sends a request to the CRAVE backend, which calls the person back by passing their number to a Sarvam voice AI agent. The agent talks to them; then OpenAI reads the transcript, qualifies the lead with a web search on their company, and books a meeting with the owner.',
         steps: ['Call detected', 'Caller card', 'Transfer to AI', 'Sarvam agent calls back', 'OpenAI qualifies', 'Meeting booked'],
         highlights: ['Card drawn over the call screen', 'Works with the app closed', 'Business SIM only on dual-SIM phones'],
-        why: 'Calls are where small businesses lose leads. The owner can’t answer every one, and now every caller gets a conversation, a rating and, if they are a good fit, a meeting.',
+        why: 'Calls are where small businesses lose leads. The owner can’t answer every one; now every caller gets a conversation and is sorted into lead, spam or job seeker, and a qualified lead gets a meeting with a person. Used company-wide at Webshark, it has sorted 400+ calls.',
         mobile: { image: '/Mockups/crave-caller-id.webp', barCleaned: true }
       },
       {
         tag: 'CRM on mobile',
         title: 'Every Lead, in Your Pocket',
         summary: 'The lead sheet, replaced.',
-        desc: 'Every lead from WhatsApp, calls, website chat and forms in one list, with its source, company and AI rating. Search, filters, sorting and pull to refresh, with new leads added from the phone.',
-        steps: ['All leads', 'Search & filter', 'Open a lead', 'New lead'],
-        highlights: ['AI lead rating', 'Source on every lead', 'Delete with undo'],
+        desc: 'Every lead from WhatsApp, calls, website chat and forms in one list, with its source, company and AI rating. Search, filters, sorting and pull to refresh, with new leads added from the phone. A lead opens on its contact details and the AI’s requirement summary, with one-tap Call, WhatsApp, Email and Meeting, and “Stop AI call-back” keeps the AI off a number.',
+        steps: ['All leads', 'Search & filter', 'Open a lead', 'Act in one tap'],
+        highlights: ['AI lead rating', 'Source on every lead', 'Per-number AI call-back switch'],
         mobile: { image: '/Mockups/crave-leads.webp', barCleaned: true }
       },
       {
-        tag: 'Lead',
-        title: 'One Tap to Act',
-        summary: 'Call, WhatsApp, email, book or instruct the AI.',
-        desc: 'A lead opens on its contact details and the AI’s requirement summary, with one-tap Call, WhatsApp, Email, Meeting and Instruct. Its activity and email threads are a swipe away, and “Stop AI call-back” keeps the AI off a number.',
-        steps: ['Overview', 'Act', 'Activity', 'Emails'],
-        highlights: ['Requirement summary by AI', 'Status and qualification', 'Per-number AI call-back switch'],
-        mobile: { image: '/Mockups/crave-lead.webp', barCleaned: true }
+        tag: 'AI chat',
+        title: 'Every Conversation, One Inbox',
+        summary: 'Website chat and WhatsApp, answered by the AI.',
+        desc: 'Conversations from the website chat and WhatsApp in one inbox, each marked while the AI is replying. Filters show what needs a reply, what became a lead and what is closed, and a person can step in with “Reply myself” at any point.',
+        steps: ['AI chat & WhatsApp', 'Need a reply', 'Became leads', 'Reply myself'],
+        highlights: ['AI replies in seconds', 'Hand-over to a person', 'Chats that become leads'],
+        mobile: { image: '/Mockups/crave-chats.webp', barCleaned: true }
+      },
+      {
+        tag: 'AI Commerce',
+        title: 'An AI Sales Agent on the Website',
+        summary: 'It recommends products, not just answers questions.',
+        desc: 'For Shopify and WooCommerce stores, the agent works from live stock: it asks what the shopper needs, recommends products with pictures and prices, and sends links and images on WhatsApp. It also tracks Shiprocket orders and calls shoppers to recover abandoned carts.',
+        steps: ['Shopper asks', 'Agent narrows it down', 'Products recommended', 'Lead or order'],
+        highlights: ['Live stock', 'Pictures and prices in the chat', 'Abandoned-cart recovery calls'],
+        mobile: { image: '/Mockups/crave-web-chat.webp', barCleaned: true }
+      },
+      {
+        tag: 'WhatsApp',
+        title: 'Booked on WhatsApp',
+        summary: 'The AI offers free slots and books the meeting.',
+        desc: 'On WhatsApp the agent answers in the business’s own words, offers the free slots, books the one the customer picks and confirms it in the chat, with a reminder to follow.',
+        steps: ['Customer asks', 'Free slots offered', 'Booked', 'Confirmation & reminder'],
+        highlights: ['Free slots offered in the chat', 'Confirmation in the chat', 'Lead opened in the CRM'],
+        mobile: { image: '/Mockups/crave-whatsapp.webp', barCleaned: true }
       },
       {
         tag: 'Voice AI',
-        title: 'AI Call Logs',
+        title: 'Every Call, Summarised',
         summary: 'What the AI did with every call.',
-        desc: 'Every AI call and call-back with who rang, how long it lasted and what they need, grouped by date. It refreshes itself while a call is still running.',
-        steps: ['Call logs', 'Filter by time', 'Open a call'],
-        highlights: ['Live while a call runs', 'Need in one line', 'Rating next to every caller'],
+        desc: 'Every AI call and call-back with who rang, how long it lasted and what they need, with totals for calls, calls the AI attended and qualified leads. Each call opens on what the AI learned: a summary, key points and next steps, then the recording.',
+        steps: ['Call logs', 'Filter by time', 'Open a call', 'Summary & recording'],
+        highlights: ['Attended by the AI', 'Need in one line', 'Qualified leads counted'],
         mobile: { image: '/Mockups/crave-calls.webp', barCleaned: true }
-      },
-      {
-        tag: 'Voice AI',
-        title: 'The Call, Summarised',
-        summary: 'Summary, key points, next steps and the recording.',
-        desc: 'Each call opens on what the AI learned: a summary, intent and sentiment, key points and next steps, then the recording with playback and sharing. Dial, start another AI call, or instruct the agent from the same screen.',
-        steps: ['Summary', 'Key points', 'Next steps', 'Recording'],
-        highlights: ['Written by the AI after every call', 'Recording playback & export', 'Every call with this number'],
-        mobile: { image: '/Mockups/crave-call.webp', barCleaned: true }
-      },
-      {
-        tag: 'Scheduling',
-        title: 'Meetings',
-        summary: 'What the AI booked, by day.',
-        desc: 'Meetings the AI booked on calls and chats, on a calendar and by day, with one-tap Join for video meetings and a reminder for any meeting still waiting for its outcome.',
-        steps: ['Calendar', 'Day view', 'Join', 'Record outcome'],
-        highlights: ['Booked by the AI', 'Join from the list', 'Outcome reminders'],
-        mobile: { image: '/Mockups/crave-meetings.webp', barCleaned: true }
       }
     ],
     workflow: {
@@ -331,7 +340,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         { title: 'Measure every turn', text: 'The bridge logs the wait, the model’s time and the voice’s time for every reply, so each model and voice could be compared on real calls instead of guessed.' },
         { title: 'Choose by the numbers', text: 'Moving to a Sarvam conversational model with streaming Sarvam voices, and warming the model up before the call starts, took the typical reply wait from about 1.3 s to about 0.4 s.' }
       ],
-      result: 'The AI answers in about 0.4 seconds on real calls, in English and Indian languages, books meetings and hands over to a person when asked.'
+      result: 'Replies about 3x faster: around 0.4 seconds on real calls, in English and Indian languages. The agent books meetings and hands over to a person when asked.'
     },
     engineering: {
       title: 'The engineering I did',
@@ -340,8 +349,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         {
           badge: 'AI agents',
           title: 'Every AI agent flow',
-          plain: 'The call agent, the website chatbot and the WhatsApp agent: each replies, qualifies the lead and books the meeting.',
-          how: 'All three run on one set of rules in the backend: the business’s prompt and tone, answers from its own knowledge base (website and documents), lead qualification and scoring, meeting booking, order lookups for stores, and a hand-over to a person when the AI is unsure or the plan’s limit is reached. Every conversation ends in the CRM with a summary and next steps.'
+          plain: 'Three production agent flows (voice, WhatsApp and web chat), each with RAG and function calling, checked by an LLM-as-judge eval harness.',
+          how: 'All three run on one set of rules in the multi-tenant NestJS + PostgreSQL backend: the business’s prompt and tone, answers from its own knowledge base (website and documents), lead qualification and scoring, meeting booking, order lookups for stores, and a hand-over to a person when the AI is unsure or the plan’s limit is reached. Every conversation ends in the CRM with a summary and next steps.'
         },
         {
           badge: 'AI qualification',
@@ -354,6 +363,12 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'A multi-tenant NestJS backend',
           plain: 'One API behind the web portal, the mobile app, the chat widget and the voice agent.',
           how: 'NestJS with PostgreSQL and Prisma, Redis and BullMQ queues for calls and follow-ups, and WebSocket notifications. Every business’s data is kept apart, and the web portal and mobile app share the same endpoints and rules. Deployed on a Linux VPS with Docker and Nginx.'
+        },
+        {
+          badge: 'AI Commerce',
+          title: 'A voice agent that sells for online stores',
+          plain: 'For Shopify and WooCommerce stores, the agent sells as well as answers.',
+          how: 'The voice agent browses live stock, recommends products, sends links and images on WhatsApp, tracks Shiprocket orders and calls shoppers to recover abandoned carts.'
         },
         {
           title: 'The agent features in the web portal',
@@ -416,16 +431,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       ]
     },
     gallery: {
-      eyebrow: 'On Google Play',
+      eyebrow: 'On the App Store and Google Play',
       title: 'The store screenshots',
-      sub: 'Six screens from the mobile app’s store listing.',
+      sub: 'The six screens from the App Store listing.',
       images: [
-        { src: '/Mockups/store/crave-01.webp', alt: 'Call logs: what the AI did with every call' },
-        { src: '/Mockups/store/crave-02.webp', alt: 'A call: summary, key points, next steps and recording' },
-        { src: '/Mockups/store/crave-03.webp', alt: 'Caller ID: transfer a ringing call to the AI agent' },
-        { src: '/Mockups/store/crave-04.webp', alt: 'Leads: every lead with its source and AI rating' },
-        { src: '/Mockups/store/crave-05.webp', alt: 'A lead: one-tap call, WhatsApp, email and meeting' },
-        { src: '/Mockups/store/crave-06.webp', alt: 'Meetings booked by the AI' }
+        { src: '/Mockups/store/crave-01.webp', alt: 'Meet CRAVE, your AI sales employee: the sign-in screen' },
+        { src: '/Mockups/store/crave-02.webp', alt: 'Leads: every lead with its source, contact details and AI rating' },
+        { src: '/Mockups/store/crave-03.webp', alt: 'Chats: AI conversations from website chat and WhatsApp in one inbox' },
+        { src: '/Mockups/store/crave-04.webp', alt: 'A website chat where the AI sales agent recommends products with pictures and prices' },
+        { src: '/Mockups/store/crave-05.webp', alt: 'A WhatsApp chat where the AI offers free slots and books an appointment' },
+        { src: '/Mockups/store/crave-06.webp', alt: 'Calls: AI voice calls with totals, calls attended by the AI and qualified leads' }
       ]
     },
     closing: 'No lead waits, no call goes unanswered — the AI and the phone in your pocket work as one.'
@@ -443,7 +458,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: 'Platform', value: 'Android · React Native' },
       { label: 'Core', value: 'Community, maps & geo-discovery' }
     ],
-    links: [{ label: 'Get it on Google Play', href: 'https://play.google.com/store/apps/details?id=com.gauravvedi18.postcard&pcampaignid=web_share' }],
+    links: [{ label: 'Get it on Google Play', href: STORE.postcardAndroid }],
     heroScreen: { video: '/videos/postcard-feed-map.mp4', image: '/videos/posters/postcard-feed-map.jpg', barCleaned: true },
     flows: [
       {
@@ -680,125 +695,192 @@ export const CASE_STUDIES: CaseStudy[] = [
     closing: 'Build the pipeline before chasing the model.'
   },
   {
-    id: 'washadmin',
-    eyebrow: 'Car wash operations platform',
-    pitch: 'A full-stack mobile + operations platform for managing bookings, subscriptions, bays, and business operations in real time.',
+    id: 'rinse',
+    eyebrow: 'Own product · Founder & sole engineer',
+    pitch: 'Bookings, bays and an AI phone receptionist for car washes and workshops.',
     intro:
-      'A complete ecosystem: a customer-facing mobile application and a real-time admin dashboard for managing car wash operations.',
+      'Rinse is a booking platform for car washes and car workshops in India. Customers find a nearby car wash in the app, book and pay, and check in by scanning a QR code at the counter. A smart bay engine runs the bays. Owners run bays, staff, plans and payments from a web portal, and Rinse runs its clients from a multi-tenant master admin. An AI voice agent answers the phone and books, moves and cancels washes in English, Hindi and other Indian languages.',
+    hook: 'A car wash owner takes bookings on the phone, in person and on WhatsApp, and tracks them on paper. Owners miss calls while they’re on the floor, and every missed call can be a lost booking. Rinse answers the phone for them.',
     facts: [
-      { label: 'Scope', value: 'Customer app, admin portal & backend' },
-      { label: 'Platforms', value: 'Expo React Native · ReactJS' },
-      { label: 'Backend', value: 'Appwrite · PostgreSQL' },
-      { label: 'Payments', value: 'Razorpay subscriptions & pay-per-wash' }
+      { label: 'Role', value: 'Founder & sole engineer (a partner handles marketing)' },
+      { label: 'Status', value: 'First client, a car wash, onboarding Dec 2026' },
+      { label: 'Parts', value: 'Customer app · bay engine · AI voice agent · owner portal · master admin' },
+      { label: 'Stack', value: 'Expo · React · Appwrite (self-hosted) · Node · Sarvam' }
     ],
-    heroScreen: { video: '/videos/customer-booking-mobile.mp4', image: '/Mockups/washadmin-mobile-home.png' },
+    links: [{ label: 'Visit the Rinse website', href: STORE.rinseWeb }],
+    heroScreen: { video: '/videos/rinse-sign-up.mp4' },
     flows: [
       {
         tag: 'Onboarding',
-        title: 'Customer Journey & Smart Booking',
-        summary: 'From sign-up to a confirmed wash, frictionless.',
-        desc: 'Customers authenticate, register their vehicles, purchase subscriptions, and book available time slots in real time.',
-        steps: ['Login & OTP', 'Add Vehicle', 'Buy Subscription', 'Book a Wash', 'Real-time Updates'],
-        highlights: ['Phone number authentication', 'Seamless vehicle registration', 'Instant subscription purchases', 'Real-time booking updates'],
-        why: 'Keeps the customer experience modern and fast, lowering the barrier to booking and driving more consistent wash volume.',
-        mobile: { video: '/videos/customer-booking-mobile.mp4', image: '/Mockups/washadmin-mobile-home.png' }
+        title: 'Sign Up',
+        summary: 'A phone number and a name, in the black-and-white Rinse look.',
+        desc: 'The app opens on “Your car, washed. No waiting.” Customers sign up with a phone number and their name, then go straight on to their car. A first-time flow without tabs takes them from car to location, nearby car washes, a slot, payment and a confirmed booking.',
+        steps: ['Welcome', 'Phone number', 'Your name', 'Your car'],
+        highlights: ['First booking without tabs', 'Phone-number sign-up', 'Black-and-white design'],
+        mobile: { video: '/videos/rinse-sign-up.mp4' }
       },
       {
-        tag: 'Core workflow',
-        title: 'Smart Check-In Experience',
-        summary: 'Scan, pay, and the queue updates live.',
-        desc: 'Customers check in instantly with a QR code and pay per wash via Razorpay, while administrators monitor the queue and trigger manual check-ins when needed.',
-        steps: ['QR Check-in', 'Razorpay Integration', 'Manual Portal Check-in', 'Live Queue Updates'],
-        highlights: ['Instant QR check-in', 'Secure Razorpay checkouts', 'Live admin queue sync'],
-        why: 'Bridges the physical and digital experience, removing bottlenecks at the wash site and giving operators a clear view of the queue.',
-        mobile: { video: '/videos/checkin-mobile.mp4' },
-        desktop: { video: '/videos/checkin-desktop.mp4' }
+        tag: 'Your car',
+        title: 'Your Car, Sized Right',
+        summary: 'Size, make and model, number plate, then car washes near you.',
+        desc: 'Price and wash time depend on the car’s size, so the car comes first: hatchback, sedan or SUV, then make, model and number plate. Then the car washes near you, sorted by distance.',
+        steps: ['Car size', 'Make & model', 'Number plate', 'Car washes near you'],
+        highlights: ['Prices for your car’s size', 'Sorted by distance', 'Make, model and number plate'],
+        why: 'When a car has no saved size, Rinse works it out from the model name: “Swift” is a hatchback, “Creta” an SUV, anything else a sedan.',
+        mobile: { video: '/videos/rinse-your-car.mp4' }
       },
       {
-        tag: 'Automation',
-        title: 'Auto Bay Intelligence',
-        summary: 'Bays assign themselves.',
-        desc: 'Server-side automation assigns bays based on real-time availability and wash type. Customers see live bay status while the system runs the background operations.',
-        steps: ['Cronjob Automation', 'Auto Bay Assignment', 'Live Status Tracking', 'Completion Notifications'],
-        highlights: ['Automated bay routing', 'Intelligent cron scheduling', 'Push notifications', 'Zero manual assignment'],
-        why: 'Removes human error from wash operations: automated bay logistics maximise throughput and minimise idle time.',
-        mobile: { video: '/videos/bay-management-mobile.mp4' },
-        desktop: { video: '/videos/bay-management-desktop.mp4' }
+        tag: 'Booking',
+        title: 'Book a Wash',
+        summary: 'A day, a slot, and pay per wash or with a plan.',
+        desc: 'Pick a car, a wash and add-ons, then a day and a time. Pay per wash with Razorpay, use a wash from an active plan, or pay at the counter. A longer wash, or a wash with add-ons, blocks as many slots as it takes. The booking lands in the owner’s portal straight away.',
+        steps: ['Pick a day', 'Pick a slot', 'Pay per wash or plan', 'Booked'],
+        highlights: ['Razorpay, plan wash or pay at the counter', 'Longer washes hold more slots', 'Live walk-in wait on the business page'],
+        mobile: { video: '/videos/rinse-book-a-wash.mp4' },
+        desktop: { video: '/videos/rinse-portal-bookings.mp4' }
       },
       {
-        tag: 'Administration',
-        title: 'Operations Configuration Engine',
-        summary: 'The whole business, configurable.',
-        desc: 'Operators configure pricing models, subscription tiers, bay logic, booking rules and payment controls — all updating the customer app in real time.',
-        steps: ['Manage Pricing', 'Configure Subscriptions', 'Set Booking Rules', 'Payment Controls'],
-        highlights: ['Dynamic pricing controls', 'Flexible subscription builder', 'Custom bay logic', 'Real-time syncing'],
-        why: 'Wash businesses iterate on their business model instantly, without a fresh app release.',
-        desktop: { video: '/videos/config-desktop.mp4' }
+        tag: 'On the day',
+        title: 'Your Booking, Then the Wash',
+        summary: 'A ticket with reschedule, directions and cancel.',
+        desc: 'The booking ticket has reschedule, directions and cancel, and Home shows your next wash. At the car wash the customer scans the counter’s QR code to check in; the app checks the code belongs to that car wash. A live wash card then shows “waiting for a bay”, or a countdown while the car is in a bay, and a push says when the wash is complete. Afterwards the customer rates the wash.',
+        steps: ['Booking ticket', 'QR check-in', 'Waiting or in a bay', 'Wash complete', 'Rate it'],
+        highlights: ['Live wait time & in-bay countdown', '“Wash complete” push', 'Check-in code tied to the car wash'],
+        mobile: { video: '/videos/rinse-bookings-home.mp4' }
       },
       {
-        tag: 'Growth',
-        title: 'Customer Management & Growth',
-        summary: 'Retention, wallets and subscriptions.',
-        desc: 'Administrators track customer habits, manage wallet recharges and analyse subscription behaviour, while customers use a clean mobile wallet and history.',
-        steps: ['Marketing Tab', 'Wallet Recharges', 'Subscription Management', 'Booking History'],
-        highlights: ['Customer retention insights', 'Integrated wallet system', 'Subscription health monitoring', 'Full transaction history'],
-        why: 'Shifts the business from one-off transactions to predictable recurring revenue.',
-        desktop: { video: '/videos/customer-growth-desktop.mp4' }
+        tag: 'Discovery',
+        title: 'Explore Car Washes',
+        summary: 'Car washes near you, with plans and single-wash prices.',
+        desc: 'Nearby car washes sorted by distance, with search, filters (open now, pay per wash, my plans), a “Best rated near you” carousel and a map. A business page shows its plans, services and prices for your car’s size, and its workshop services when it has the workshop module on.',
+        steps: ['Nearby', 'Filter', 'Map', 'Business page'],
+        highlights: ['Open now · pay per wash · my plans', 'Mapbox map in Expo Go', 'Workshop jobs with a “ready around” time'],
+        mobile: { video: '/videos/rinse-explore.mp4' }
       },
       {
-        tag: 'Analytics',
-        title: 'Analytics & Business Intelligence',
-        summary: 'What owners learn about their business.',
-        desc: 'An analytics dashboard inside the admin portal: revenue, peak hours, retention and wash volume at a glance.',
-        steps: ['Revenue Dashboards', 'Peak Hour Analytics', 'Retention Tracking', 'Wash Volume Metrics'],
-        highlights: ['Live revenue tracking', 'Peak hour identification', 'Actionable retention data', 'Operational health tracking'],
-        why: 'Owners make staffing, promotion and operations decisions from data instead of guesswork.',
-        desktop: { video: '/videos/analytics-desktop.mp4' }
+        tag: 'AI voice agent',
+        title: 'An AI Receptionist on the Phone',
+        summary: 'It books, moves and cancels washes, and the owner reads every call.',
+        desc: 'The agent answers the car wash’s number and books, moves and cancels washes with the right wash, add-ons and price for the caller’s car. It calls customers who are late for their slot, and can call when the car is ready. If a booking can’t be completed it hands the call to the team, who see a “Call back” item. Every call is logged with a summary, the full conversation, its outcome and its minutes.',
+        steps: ['Caller rings', 'Agent checks slots', 'Books, moves or cancels', 'Summary in the call log'],
+        highlights: ['Five booking tools', 'Late-customer and car-ready calls', 'Hands over instead of looping'],
+        why: 'English and Hindi are tested on live calls; the code supports 9 more Indian languages, with Hindi-only agent versions and 8 voices. The agent took its first live call on 29 Nov 2026.',
+        desktop: { video: '/videos/rinse-portal-calls.mp4' }
+      },
+      {
+        tag: 'Owner portal',
+        title: 'Set Up the Agent',
+        summary: 'What it may do, the services it offers, and a test box.',
+        desc: 'Owners switch each of the agent’s jobs on or off (answer calls, book, move and cancel washes, answer questions), list the services it may offer, add common questions, and try it in a test box before a real caller does. Voice, language and call-back rules live here too.',
+        steps: ['Jobs on or off', 'Services offered', 'Common questions', 'Try your agent'],
+        highlights: ['Per-job switches', 'Test box before going live', 'AI minutes used and left'],
+        desktop: { video: '/videos/rinse-portal-voice-agent.mp4' }
+      },
+      {
+        tag: 'Owner portal',
+        title: 'Services & Prices per Car Size',
+        summary: 'Wash times that decide how many slots a booking holds.',
+        desc: 'Each wash and add-on has a price and a wash time for a hatchback, a sedan and an SUV. Those times decide how many slots a booking holds, and they’re where the bay engine starts before it learns this car wash’s real times.',
+        steps: ['Washes', 'Add-ons', 'Price per size', 'Time per size'],
+        highlights: ['Hatchback, sedan, SUV', 'Slots from wash time', 'Shared service library to start from'],
+        desktop: { video: '/videos/rinse-portal-services.mp4' }
       }
     ],
     workflow: {
-      title: 'How the platform works',
-      sub: 'One workflow, for customers and operators alike.',
+      title: 'From a booking to a clean car',
+      sub: 'What happens to a booking, from the app or the phone.',
       steps: [
-        { name: 'Sign up', desc: 'The customer registers.' },
-        { name: 'Add vehicle', desc: 'Vehicle details saved.' },
-        { name: 'Subscribe', desc: 'Billing through Razorpay.' },
-        { name: 'Book a slot', desc: 'Picks an available window.' },
-        { name: 'QR check-in', desc: 'A scan begins the wash.' },
-        { name: 'Bay assigned', desc: 'Cron jobs allocate bays by live availability and wash duration.' },
-        { name: 'Wash complete', desc: 'The customer is notified.' }
+        { name: 'Book', desc: 'In the app, or by phone with the AI agent.' },
+        { name: 'Pay', desc: 'Razorpay, a plan wash, or at the counter.' },
+        { name: 'Check in', desc: 'Scan the QR code at the counter.' },
+        { name: 'Bay', desc: 'The engine puts waiting cars in the next free bay.' },
+        { name: 'Wash', desc: 'Live countdown in the app.' },
+        { name: 'Done', desc: 'The bay clears and a “Wash complete” push goes out.' },
+        { name: 'Rate', desc: 'The business’s rating updates.' }
+      ]
+    },
+    story: {
+      eyebrow: 'The hardest problem',
+      title: 'Knowing when a bay is really free',
+      body: 'Bays sit idle when customers don’t show up, and customers wait when a wash runs long. Every wash takes a different time at every car wash, and staff often forget to mark a wash done. A bay engine that trusts the plan, or the staff, gets it wrong.',
+      steps: [
+        { title: 'The next car proves the last one finished', text: 'When a new car starts in a bay, the car before it in that bay is closed with the new car’s start time as its end time. A real finish time, for free.' },
+        { title: 'Learn how long this car wash really takes', text: 'The engine takes the median ratio of real to planned time over the last 60 washes, needs at least 5, and clamps it to 0.6–1.8. Only washes staff finished, or the next car proved finished, count: timer-cleared washes would teach the engine its own guess.' },
+        { title: 'One factor everywhere', text: 'The same learned factor clears bays, sets the walk-in wait and drives delay alerts. Workshops use the same idea per service.' }
+      ],
+      result: 'Every minute, waiting cars go to the next free bay, bays clear themselves after the learned wash time, and a booking not checked in 10 minutes after its start frees its slots. When bays run 15+ minutes late, app customers due in the next 30 minutes get one push with a realistic time to come.'
+    },
+    engineering: {
+      title: 'The engineering I did',
+      sub: 'Open any card to see how it works.',
+      items: [
+        {
+          badge: 'Voice AI',
+          title: 'Tool calls you can trust on a phone line',
+          plain: 'The agent only says a wash is booked when it really is.',
+          how: 'Sarvam’s tool calls carry the agent’s fields plus a note of what the caller said. The server fills missing fields from those words with a second model (sarvam-105b) and falls back to a built-in Hindi/English parser for dates, times, plates and phone numbers (“kal shaam 4 baje”). It ignores half-heard plates or numbers. A booking only counts when the tool’s reply starts with “Booked”, “Moved” or “Cancelled”, and the same refusal twice hands the call to staff.'
+        },
+        {
+          title: 'Car size from the model name',
+          plain: 'Prices and wash times depend on car size, even when the customer never said it.',
+          how: 'When a car has no saved size, a regex over Indian models (Swift, i20, Creta, XUV700…) picks hatchback or SUV, else sedan. The voice agent uses a separate list of brands and models to hear “my Swift” or “Hyundai Creta” on a call.'
+        },
+        {
+          badge: 'Release safety',
+          title: 'Feature switches with a kill switch',
+          plain: 'A whole day’s release can be turned off without a deploy.',
+          how: 'A feature is on for a client only when the client’s switch and the global switch are both on. The server always reads the account and global settings, never the copy the app and portal see, so an owner can’t turn a feature on for themselves. A master switch turns off a whole day’s release, including the AI agent’s prompt and voice versions.'
+        },
+        {
+          badge: 'Multi-tenant',
+          title: 'One team per car wash',
+          plain: 'Every car wash’s data stays its own.',
+          how: 'Each car wash is one Appwrite team, and every row carries team, customer and master permissions. Master admin reviews sign-ups, and approving one creates the client and sends a welcome email. Per client it sets modules (car wash, workshop, AI phone agent, plans, online payments, marketing), Rinse’s own plan with AI minutes, and pay-per-wash.'
+        },
+        {
+          title: 'Payments that can’t be gamed',
+          plain: 'A cheap order can’t buy an expensive plan.',
+          how: 'Each car wash uses its own Razorpay keys. Orders are checked server-side against the order’s own notes before a plan or wash is granted.'
+        },
+        {
+          title: 'Calls billed by the minute',
+          plain: 'The owner sees AI minutes used and left.',
+          how: 'Each call is logged with a summary, transcript, outcome and minutes, and the minutes come off the business’s balance.'
+        },
+        {
+          title: 'Check-in from any phone camera',
+          plain: 'Customers without the app can still check in.',
+          how: 'The counter QR opens a web page in any phone camera. The customer finds today’s booking by phone number and pays online or at the counter.'
+        },
+        {
+          title: 'From Appwrite Cloud to my own server',
+          plain: 'The whole backend moved to a self-hosted server.',
+          how: 'Appwrite runs self-hosted on a Google Cloud VM in Mumbai (Ubuntu, Docker, Nginx, Let’s Encrypt), alongside the Node voice service.'
+        }
       ]
     },
     architecture: {
       layers: [
-        { name: 'Mobile app', note: 'Expo React Native' },
-        { name: 'Appwrite backend', note: 'Auth + database + APIs', accent: true },
-        { name: 'Realtime sync', note: 'Bookings reflect in operations instantly' },
-        { name: 'Admin portal', note: 'ReactJS' },
-        { name: 'Cron-based bay allocation', note: 'Server-side scheduling' }
-      ]
-    },
-    engineering: {
-      title: 'Engineering challenges solved',
-      items: [
-        { title: 'Realtime synchronization', plain: 'Customer bookings instantly reflect inside admin operations.' },
-        { title: 'Automated bay assignment', plain: 'Cron-based scheduling manages wash flow and timing.' },
-        { title: 'Subscription commerce', plain: 'Razorpay integration powers recurring plans and pay-per-wash.' },
-        { title: 'Configurable business rules', plain: 'Admins change business logic without redeploying the app.' }
+        { name: 'Customer app', note: 'Expo React Native · Expo Router · TanStack Query · Reanimated · MMKV', accent: true },
+        { name: 'Owner portal & master admin', note: 'Vite · React 19 · TypeScript · Tailwind CSS' },
+        { name: 'Appwrite, self-hosted', note: 'Database, auth, teams, storage, realtime, push', accent: true },
+        { name: 'Smart bay engine', note: 'Server function, every minute: bays, no-shows, delay alerts' },
+        { name: 'Voice service', note: 'Node 22 · Sarvam voice agents · sarvam-105b', accent: true },
+        { name: 'Payments & email', note: 'Razorpay (each car wash’s own keys) · Resend' },
+        { name: 'Hosting', note: 'Google Cloud VM, Mumbai · Docker · Nginx' }
       ]
     },
     portal: {
-      title: 'The real-time operations dashboard',
-      sub: 'A production-grade admin portal for bookings, subscriptions, bays, customers and profitability.',
+      title: 'The owner portal',
+      sub: 'Recorded on the live portal with a test business. Names and number plates are test data, and phone numbers are blurred.',
       cards: [
-        { title: 'Real-time bay management', desc: 'Manages wash bays automatically from live booking data and time-based automation.', chips: ['Auto-clear bays', 'Queue management', 'Vehicle tracking'], image: '/Screenshots/washadmin-admin-bay.png', wide: true },
-        { title: 'Business intelligence', desc: 'Revenue forecasting, profitability, customer metrics and burn rate.', chips: ['Revenue', 'Profitability', 'Burn rate'], image: '/Screenshots/washadmin-admin-analytics.png' },
-        { title: 'Slot-based booking engine', desc: 'Occupancy and booking availability, visualised in real time.', chips: ['Live capacity', 'Booking status'], image: '/Screenshots/washadmin-admin-slot.png' },
-        { title: 'Booking operations', desc: 'Customer bookings, check-ins and operational flow.', chips: ['Live bookings', 'Scheduling'], image: '/Screenshots/washadmin-admin-bookings.png', wide: true },
-        { title: 'Fully configurable operations', desc: 'Hours, subscriptions, payments, slot rules and wash operations — no code.', chips: ['Razorpay config', 'Slot duration', 'Dynamic plans', 'Bay automation'], image: '/Screenshots/washadmin-admin-config.png', wide: true }
+        { title: 'Bookings', desc: 'Every booking with car, plate and status. The dashboard adds today’s slots, live bays in real time, check-ins and missed bookings.', chips: ['Live bays', 'Check-ins', 'Booking history'], image: '/Screenshots/rinse-portal-bookings.webp', wide: true },
+        { title: 'AI call log', desc: 'Open a call to read its summary and the full conversation.', chips: ['Summaries', 'Transcripts', 'Call back'], image: '/Screenshots/rinse-portal-calls.webp' },
+        { title: 'AI receptionist', desc: 'What the agent may do, the services it offers, and a test box.', chips: ['Per-job switches', 'Voice & language'], image: '/Screenshots/rinse-portal-voice-agent.webp' },
+        { title: 'Services & prices', desc: 'Prices and wash times per car size. Plans, staff, payments, marketing pushes, the workshop board and a printable check-in QR live in the same portal.', chips: ['Per car size', 'Plans', 'Marketing'], image: '/Screenshots/rinse-portal-services.webp', wide: true }
       ]
     },
-    closing: 'Designed and engineered as a production-ready car wash operating system.'
+    closing: 'Bookings, bays and the phone line, run for the car wash owner: designed and built by its founder.'
   },
 
   {

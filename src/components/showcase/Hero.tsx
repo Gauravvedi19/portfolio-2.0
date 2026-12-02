@@ -388,7 +388,7 @@ export default function Hero() {
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="text-[10px] font-mono uppercase tracking-[0.35em] text-white/45 mb-4"
             >
-              Gaurav Vedi — Mobile app developer · Solutions engineer
+              Gaurav Vedi — Software solutions engineer
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
@@ -397,7 +397,7 @@ export default function Hero() {
               // Sized by width and height both, so on short laptop screens it still clears the phone
               className="font-display text-[42px] md:text-[clamp(44px,min(5.4vw,9svh),84px)] leading-[0.95] tracking-[-0.02em] text-white"
             >
-              Five apps. <br />
+              Six apps. <br />
               <span className="italic text-white/55">One pair of hands.</span>
             </motion.h1>
             <motion.p

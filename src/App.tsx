@@ -9,7 +9,7 @@
  */
 
 import React, { Suspense, lazy, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import Hero from "./components/showcase/Hero";
 import ProductShowcase from "./components/showcase/ProductShowcase";
@@ -132,7 +132,9 @@ export default function App() {
             <Route path="/tender9" element={<CaseStudyPage id="tender9" />} />
             <Route path="/arianestudio" element={<CaseStudyPage id="arianestudio" />} />
             <Route path="/crave" element={<CaseStudyPage id="crave" />} />
-            <Route path="/washadmin" element={<CaseStudyPage id="washadmin" />} />
+            <Route path="/rinse" element={<CaseStudyPage id="rinse" />} />
+            {/* WashDesk was renamed Rinse: its old link still lands on the case study. */}
+            <Route path="/washadmin" element={<Navigate to="/rinse" replace />} />
             <Route path="/cliniko" element={<CaseStudyPage id="cliniko" />} />
           </Routes>
         </main>

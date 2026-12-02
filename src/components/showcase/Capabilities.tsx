@@ -135,7 +135,7 @@ export default function Capabilities() {
               <p className="mt-4 text-white/85 leading-relaxed [transform:translateZ(20px)]">
                 <span className="text-[#e9c98f]">Result:</span> a full 3D restaurant that stays fluid on a mid-range phone.
               </p>
-              <p className="mt-auto pt-8 text-[11px] font-mono uppercase tracking-[0.2em] text-white/35">Expo · no custom native code</p>
+              <p className="mt-auto pt-8 text-[11px] font-mono uppercase tracking-[0.2em] text-white/35">Expo React Native · three.js</p>
             </TiltCard>
           </motion.div>
 

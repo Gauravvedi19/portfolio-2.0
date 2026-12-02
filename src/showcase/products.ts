@@ -13,8 +13,10 @@ export interface ShowcaseProduct {
   accentDeep: string;
   category: string;
   status: { label: string; tone: 'live' | 'soon' | 'building' };
-  /** Where the status pill links (a store, TestFlight or the live site). */
+  /** Where the status pill links (a store or the live site). */
   statusHref?: string;
+  /** Store links shown beside the status pill. */
+  links?: { label: string; href: string }[];
   line: string;
   summary: string;
   stack: string[];
@@ -31,6 +33,17 @@ export interface ShowcaseProduct {
   monogram: string;
 }
 
+/** Store and site links, used by the line-up and the case studies. */
+export const STORE = {
+  arianeIos: 'https://apps.apple.com/in/app/ariane-studio/id6833843089',
+  arianeAndroid: 'https://play.google.com/store/apps/details?id=com.arianefineporcelain.studio',
+  craveWeb: 'https://crave.webshark.tech/',
+  craveIos: 'https://apps.apple.com/in/app/crave-ai-sales-crm/id6837330930',
+  craveAndroid: 'https://play.google.com/store/apps/details?id=com.webshark.crave',
+  postcardAndroid: 'https://play.google.com/store/apps/details?id=com.gauravvedi18.postcard',
+  rinseWeb: 'https://rinse.8-231-108-127.sslip.io/'
+};
+
 export const PRODUCTS: ShowcaseProduct[] = [
   {
     id: 'arianestudio',
@@ -39,8 +52,11 @@ export const PRODUCTS: ShowcaseProduct[] = [
     accent: '#e9c98f',
     accentDeep: '#3b2a17',
     category: '3D + AR · Fine porcelain',
-    status: { label: 'iOS beta on TestFlight', tone: 'live' },
-    statusHref: 'https://testflight.apple.com/join/JGRKuyUa',
+    status: { label: 'Live on the App Store and Google Play', tone: 'live' },
+    links: [
+      { label: 'App Store', href: STORE.arianeIos },
+      { label: 'Google Play', href: STORE.arianeAndroid }
+    ],
     line: 'The client’s porcelain in 3D — customised with your designs, logos or artwork, then placed on your real table in AR.',
     summary: 'Products shown in a real-time 3D dining room, plate customisation with designs, logos and artwork, AI food visuals and true-to-size AR, built in Expo React Native.',
     stack: ['React Native', 'Expo', 'three.js', 'AR', 'Kotlin + Swift'],
@@ -69,22 +85,26 @@ export const PRODUCTS: ShowcaseProduct[] = [
     accentDeep: '#0c1a52',
     category: 'AI sales automation · AI agents, backend & mobile',
     status: { label: 'Live · crave.webshark.tech', tone: 'live' },
-    statusHref: 'https://crave.webshark.tech/',
+    statusHref: STORE.craveWeb,
+    links: [
+      { label: 'App Store', href: STORE.craveIos },
+      { label: 'Google Play', href: STORE.craveAndroid }
+    ],
     line: 'An AI sales employee on calls, WhatsApp and web chat — it answers every lead, researches their company, rates them and books the meeting.',
     summary: 'Core engineer: every AI agent flow, the NestJS backend, and the mobile app whose Kotlin caller ID hands a business call to a Sarvam voice AI agent, while OpenAI qualifies the lead.',
     stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Expo React Native', 'Kotlin', 'Pipecat'],
     specs: [
-      { value: 'All', label: 'AI agent flows, built by me' },
-      { value: '~0.4 s', label: 'typical AI voice reply' },
+      { value: '400+', label: 'calls sorted · adopted company-wide' },
+      { value: '~0.4 s', label: 'AI voice reply, down from ~1.3 s' },
       { value: '1 tap', label: 'ringing call → AI agent' }
     ],
-    // From the app's Play Store screenshots, cropped to the glass.
+    // From the app's current App Store screenshots, cropped to the glass.
     screens: [
-      { image: '/Mockups/crave-caller-id.webp', barCleaned: true },
+      { image: '/Mockups/crave-welcome.webp', barCleaned: true },
       { image: '/Mockups/crave-leads.webp', barCleaned: true },
-      { image: '/Mockups/crave-call.webp', barCleaned: true }
+      { image: '/Mockups/crave-chats.webp', barCleaned: true }
     ],
-    hero: { image: '/Mockups/crave-caller-id.webp', barCleaned: true },
+    hero: { image: '/Mockups/crave-welcome.webp', barCleaned: true },
     monogram: 'C'
   },
   {
@@ -96,6 +116,7 @@ export const PRODUCTS: ShowcaseProduct[] = [
     accentDeep: '#26114d',
     category: 'Social discovery',
     status: { label: 'Live on Google Play', tone: 'live' },
+    statusHref: STORE.postcardAndroid,
     line: 'Helping people discover hidden gems through community.',
     summary: 'Explore cafés, viewpoints and places maps miss — shared by real people, not generic ratings.',
     stack: ['React Native', 'Firebase', 'Maps', 'Auth', 'Product design'],
@@ -113,6 +134,34 @@ export const PRODUCTS: ShowcaseProduct[] = [
     // cleaned out of the file, trimmed and cross-faded into a seamless loop.
     hero: { image: '/videos/posters/postcard-feed-map.jpg', video: '/videos/postcard-feed-map.mp4', barCleaned: true },
     monogram: 'P'
+  },
+  {
+    id: 'rinse',
+    name: 'Rinse',
+    route: '/rinse',
+    accent: '#8cc8ff',
+    accentDeep: '#0f2440',
+    category: 'AI booking SaaS · Car washes & workshops',
+    status: { label: 'First client onboarding · Dec 2026', tone: 'building' },
+    statusHref: STORE.rinseWeb,
+    line: 'Bookings, bays and an AI phone receptionist for car washes and workshops.',
+    summary: 'A customer app, a smart bay engine, a multilingual AI voice agent, and an owner portal with a multi-tenant master admin. Founder and sole engineer.',
+    stack: ['Expo React Native', 'React + TypeScript', 'Appwrite', 'Sarvam voice agents', 'Razorpay'],
+    specs: [
+      { value: 'Solo', label: 'founder & sole engineer' },
+      { value: '5', label: 'booking tools on the AI phone line' },
+      { value: 'Dec ’26', label: 'first client, a car wash, onboarding' }
+    ],
+    // Recorded on an Android phone running the Rinse APK against the live server (test account).
+    // The status bar is filled with the row beneath it, as the 3D phone does with recordings.
+    screens: [
+      { image: '/Mockups/rinse-welcome.webp', barCleaned: true },
+      { image: '/Mockups/rinse-home.webp', barCleaned: true },
+      { image: '/Mockups/rinse-slots.webp', barCleaned: true }
+    ],
+    // Opens on the welcome screen, then sign-up (app-01).
+    hero: { image: '/videos/posters/rinse-sign-up.jpg', video: '/videos/rinse-sign-up.mp4' },
+    monogram: 'R'
   },
   {
     id: 'tender9',
@@ -139,31 +188,6 @@ export const PRODUCTS: ShowcaseProduct[] = [
     ],
     hero: { image: '/Mockups/tender9-welcome.png', barCleaned: true },
     monogram: 'T'
-  },
-  {
-    id: 'washadmin',
-    name: 'WashDesk',
-    route: '/washadmin',
-    accent: '#8cc8ff',
-    accentDeep: '#0f2440',
-    category: 'Operations platform',
-    status: { label: 'Customer app + admin', tone: 'building' },
-    line: 'Bookings, subscriptions and wash bays — run in real time from one platform.',
-    summary: 'A customer mobile app paired with a live admin dashboard for running a car-wash business.',
-    stack: ['Expo React Native', 'TypeScript', 'Appwrite', 'PostgreSQL', 'Razorpay'],
-    specs: [
-      { value: '2 apps', label: 'customer mobile + admin' },
-      { value: 'Live', label: 'real-time bays & bookings' },
-      { value: 'Auto', label: 'subscriptions & billing' }
-    ],
-    screens: [
-      { image: '/Mockups/washadmin-mobile-home.png' },
-      { image: '/Mockups/washadmin-mobile-plans.png' },
-      { image: '/Mockups/washadmin-mobile-history.png' }
-    ],
-    // QR check-in to a finished wash (bay-management-mobile, first 20.5s at 1.6×, looped).
-    hero: { image: '/videos/posters/washdesk-bay-loop.jpg', video: '/videos/washdesk-bay-loop.mp4', barCleaned: true },
-    monogram: 'W'
   },
   {
     id: 'cliniko',
