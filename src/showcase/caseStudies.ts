@@ -246,12 +246,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     eyebrow: 'Webshark · AI sales automation · Core engineer',
     pitch: 'An AI sales employee that answers every lead in seconds — on WhatsApp, on the phone and on the website.',
     intro:
-      'CRAVE is an AI sales employee for businesses. Its AI agents on phone, WhatsApp and web chat qualify leads, book meetings and sell. They learn the business from its own website and documents, rate each lead and follow up. Around them: a built-in CRM (leads, pipeline, meetings, tasks), lead-flow automations, custom lead forms, and AI Commerce for Shopify and WooCommerce, where the voice agent browses live stock, recommends products, sends links and images on WhatsApp, tracks Shiprocket orders and calls shoppers to recover abandoned carts. I was a core engineer: I built every AI agent flow, the NestJS backend behind them, and the mobile app end to end.',
-    hook: 'The mobile app is adopted company-wide at Webshark, with 400+ calls sorted: a native Kotlin caller-ID pop-up hands an incoming call to the AI agent, which takes the requirement and sorts the caller into lead, spam or job seeker. Qualified leads get a meeting booked with a person.',
+      'CRAVE is an AI sales employee for businesses: AI agents on phone, WhatsApp and web chat that qualify leads, book meetings and sell, with a built-in CRM and AI Commerce for Shopify and WooCommerce. I was a core engineer: every AI agent flow, the NestJS backend behind them, and the mobile app end to end.',
+    hook: 'Adopted company-wide at Webshark, with 400+ calls sorted: a native Kotlin caller-ID pop-up hands a call to the AI agent, which sorts the caller into lead, spam or job seeker.',
     facts: [
       { label: 'Role', value: 'Core engineer · AI agents, backend & mobile' },
       { label: 'Status', value: 'Live · App Store, Google Play & web' },
-      { label: 'Adoption', value: 'Company-wide at Webshark · 400+ calls sorted' },
       { label: 'Stack', value: 'Next.js · NestJS · PostgreSQL · Expo · Kotlin' },
       { label: 'AI agents', value: 'Call agent, chatbot & WhatsApp: built by me' }
     ],
@@ -269,7 +268,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         desc: 'The app detects every call to the business number and shows a CRAVE card over the phone’s own call screen, with the caller’s name, company and lead rating. “Transfer to AI agent” sends a request to the CRAVE backend, which calls the person back by passing their number to a Sarvam voice AI agent. The agent talks to them; then OpenAI reads the transcript, qualifies the lead with a web search on their company, and books a meeting with the owner.',
         steps: ['Call detected', 'Caller card', 'Transfer to AI', 'Sarvam agent calls back', 'OpenAI qualifies', 'Meeting booked'],
         highlights: ['Card drawn over the call screen', 'Works with the app closed', 'Business SIM only on dual-SIM phones'],
-        why: 'Calls are where small businesses lose leads. The owner can’t answer every one; now every caller gets a conversation and is sorted into lead, spam or job seeker, and a qualified lead gets a meeting with a person. Used company-wide at Webshark, it has sorted 400+ calls.',
+        why: 'Calls are where small businesses lose leads. Now every caller gets a conversation and is sorted into lead, spam or job seeker, and a qualified lead gets a meeting with a person.',
         mobile: { image: '/Mockups/crave-caller-id.webp', barCleaned: true }
       },
       {
@@ -699,13 +698,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     eyebrow: 'Own product · Founder & sole engineer',
     pitch: 'Bookings, bays and an AI phone receptionist for car washes and workshops.',
     intro:
-      'Rinse is a booking platform for car washes and car workshops in India. Customers find a nearby car wash in the app, book and pay, and check in by scanning a QR code at the counter. A smart bay engine runs the bays. Owners run bays, staff, plans and payments from a web portal, and Rinse runs its clients from a multi-tenant master admin. An AI voice agent answers the phone and books, moves and cancels washes in English, Hindi and other Indian languages.',
-    hook: 'A car wash owner takes bookings on the phone, in person and on WhatsApp, and tracks them on paper. Owners miss calls while they’re on the floor, and every missed call can be a lost booking. Rinse answers the phone for them.',
+      'A booking platform for car washes and workshops in India: a customer app to find a car wash, book, pay and check in by QR; a smart bay engine; an AI voice agent that answers the phone in English, Hindi and other Indian languages; and an owner portal with a multi-tenant master admin.',
+    hook: 'Owners miss calls while they’re on the floor, and every missed call can be a lost booking. Rinse answers the phone for them.',
     facts: [
-      { label: 'Role', value: 'Founder & sole engineer (a partner handles marketing)' },
-      { label: 'Status', value: 'First client, a car wash, onboarding Dec 2026' },
-      { label: 'Parts', value: 'Customer app · bay engine · AI voice agent · owner portal · master admin' },
-      { label: 'Stack', value: 'Expo · React · Appwrite (self-hosted) · Node · Sarvam' }
+      { label: 'Role', value: 'Founder & sole engineer' },
+      { label: 'Status', value: 'First client onboarding, Dec 2026' },
+      { label: 'Parts', value: 'App · bay engine · AI agent · portals' },
+      { label: 'Stack', value: 'Expo · React · Appwrite · Sarvam' }
     ],
     links: [{ label: 'Visit the Rinse website', href: STORE.rinseWeb }],
     heroScreen: { video: '/videos/rinse-sign-up.mp4' },

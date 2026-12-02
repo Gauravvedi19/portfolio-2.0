@@ -21,12 +21,14 @@ const stageOf = (f: Flow): Stage => (f.desktop ? (f.mobile ? 'both' : 'desktop')
  * Where the phone and the browser stand for each kind of flow, positioned within the stage (its centre
  * point and size). The phone's box is what the 3D iPhone fills, so moving it moves the phone — centre
  * stage on its own, in front and to the right beside the portal, and stepping back to the corner when
- * the flow is the dashboard alone.
+ * the flow is the dashboard alone. Heights are shares of the stage, which is never taller than the room
+ * above the progress bar: on a short laptop screen the phone (even at its closest shot, ×1.14) stays
+ * clear of the bar and of the bottom edge.
  */
 const LAYOUT: Record<Stage, { phone: { left: string; top: string; height: string }; browser: { width: string; top: string; opacity: number; scale: number } }> = {
-  phone: { phone: { left: '50%', top: '50%', height: '70svh' }, browser: { width: '74%', top: '54%', opacity: 0, scale: 0.92 } },
-  both: { phone: { left: '80%', top: '55%', height: '54svh' }, browser: { width: '78%', top: '46%', opacity: 1, scale: 1 } },
-  desktop: { phone: { left: '90%', top: '74%', height: '30svh' }, browser: { width: '94%', top: '46%', opacity: 1, scale: 1 } }
+  phone: { phone: { left: '50%', top: '50%', height: '85%' }, browser: { width: '74%', top: '54%', opacity: 0, scale: 0.92 } },
+  both: { phone: { left: '80%', top: '55%', height: '66%' }, browser: { width: '78%', top: '46%', opacity: 1, scale: 1 } },
+  desktop: { phone: { left: '90%', top: '74%', height: '37%' }, browser: { width: '94%', top: '46%', opacity: 1, scale: 1 } }
 };
 
 /**
@@ -344,7 +346,7 @@ export default function CaseWalkthrough({ product, study }: { product: ShowcaseP
         <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(ellipse 60% 55% at 66% 52%, color-mix(in srgb, ${product.accentDeep} 40%, transparent) 0%, rgba(7,7,9,0) 70%)` }} />
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
 
-        <div className="relative h-full max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 pb-10 grid grid-rows-[auto_1fr] md:grid-rows-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-6 md:gap-10">
+        <div className="relative h-full max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 pb-10 md:pb-16 grid grid-rows-[auto_1fr] md:grid-rows-1 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center gap-6 md:gap-10">
           {/* The flow's story, handing over with the phone */}
           <motion.div style={{ opacity: storyOpacity, y: storyY }} className="relative z-10">
             <p className="mb-6 text-[10px] font-mono uppercase tracking-[0.35em] text-white/35">Product walkthrough</p>
@@ -354,7 +356,7 @@ export default function CaseWalkthrough({ product, study }: { product: ShowcaseP
           </motion.div>
 
           {/* The stage: the admin portal's window and the 3D phone, arranged for the flow */}
-          <div className="relative h-full min-h-0 md:h-[82svh] flex items-center justify-center">
+          <div className="relative h-full min-h-0 md:max-h-[82svh] flex items-center justify-center">
             {/* The admin portal: anchored at the stage's left edge, never reaching into the story */}
             <motion.div
               className="absolute left-0 -translate-y-1/2 origin-left"

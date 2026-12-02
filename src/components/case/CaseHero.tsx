@@ -148,7 +148,10 @@ export default function CaseHero({ product, study }: { product: ShowcaseProduct;
           </motion.p>
         </motion.div>
 
-        <div className="relative h-full max-w-[1400px] mx-auto px-6 sm:px-10 grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] items-center gap-6 pt-20 pb-8">
+        {/* One row the height of the screen: the phone is centred on the screen however long the copy is
+            (a taller copy column used to stretch the row and push the phone below the fold), and copy
+            that doesn't fit starts at the top instead of spilling both ways. */}
+        <div className="relative h-full max-w-[1400px] mx-auto px-6 sm:px-10 grid md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:grid-rows-[minmax(0,1fr)] [align-items:safe_center] gap-6 pt-20 pb-8">
           {/* Copy */}
           <motion.div style={{ opacity: copyOpacity, y: copyY }} className="relative z-10 order-2 md:order-1">
             <Rise>
